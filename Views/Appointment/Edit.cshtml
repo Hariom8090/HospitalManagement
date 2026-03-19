@@ -1,0 +1,62 @@
+﻿@model HospitalManagement.Models.Appointment
+
+<h2 class="mb-4 text-warning">Edit Appointment</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg rounded-3">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">Edit Appointment Details</h5>
+            </div>
+
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+
+                    <!-- Patient -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Patient</label>
+                        <select asp-for="PatientId"
+                                asp-items="ViewBag.Patients"
+                                class="form-select">
+                        </select>
+                    </div>
+
+                    <!-- Doctor -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Doctor</label>
+                        <select asp-for="DoctorId"
+                                asp-items="ViewBag.Doctors"
+                                class="form-select">
+                        </select>
+                    </div>
+
+                    <!-- Date -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Date</label>
+                        <input asp-for="Date" type="date" class="form-control" />
+                    </div>
+
+                    <!-- Status -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Status</label>
+                        <input asp-for="Status"
+                               class="form-control"
+                               placeholder="Pending / Approved / Cancelled" />
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-between">
+                        <button type="submit" class="btn btn-success px-4">
+                            🔄 Update
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary px-4">
+                            ⬅ Back
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

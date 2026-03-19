@@ -1,0 +1,109 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model HospitalManagement.ViewModels.DashboardVM
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2 class="fw-bold mb-4"><i class="fa-hospital"></i>Hospital Dashboard</h2>
+
+<!-- ================= SUMMARY CARDS ================= -->
+<div class="row">
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-primary shadow">
+            <div class="card-body">
+                <h5><i class="fa fa-user-injured"></i> Patients</h5>
+                <h2>@Model.PatientCount</h2>
+                <a asp-controller="Patient" asp-action="Index"
+                   class="btn btn-light btn-sm mt-2">View</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-success shadow">
+            
+            <div class="card-body">
+                <h5><i class="fa fa-user-doctor"></i>Doctors</h5>
+                <h2>@Model.DoctorCount</h2>
+                <a asp-controller="Doctor" asp-action="Index"
+                   class="btn btn-light btn-sm mt-2">View</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-info shadow">
+            <div class="card-body">
+                <h5 class="card-title">Wards</h5>
+                <h2>@Model.WardCount</h2>
+                <a asp-controller="Ward" asp-action="Index"
+                   class="btn btn-light btn-sm mt-2">View</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-warning shadow">
+            <div class="card-body">
+                <h5><i class="fa fa-calendar-check"></i>Appointments</h5>
+                <h2>@Model.AppointmentCount</h2>
+                <a asp-controller="Appointment" asp-action="Index"
+                   class="btn btn-light btn-sm mt-2">View</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-danger shadow">
+            <div class="card-body">
+                <h5 class="card-title">Billing</h5>
+                <h2>@Model.BillingCount</h2>
+                <a asp-controller="Billing" asp-action="Index"
+                   class="btn btn-light btn-sm mt-2">View</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= RECENT APPOINTMENTS ================= -->
+<div class=" card mt-4 shadow">
+    <div class="card-header bg-dark text-white">Recent Appointments</div>
+
+   <div class="card-body">
+        @if (Model.RecentAppointments != null && Model.RecentAppointments.Any())
+        {
+            <table class="table table-bordered table-striped mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.RecentAppointments)
+                    {
+                        <tr>
+                            <td>@item.Patient?.Name</td>
+                            <td>@item.Doctor?.Name</td>
+                            <td>@item.Date.ToShortDateString()</td>
+                            <td>@item.Status</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p class="text-muted">No recent appointments found.</p>
+        }
+   </div>
+</div>

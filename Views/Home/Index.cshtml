@@ -1,0 +1,109 @@
+﻿@{
+    ViewData["Title"] = "Hospital Management System";
+}
+
+<body class="hospital-bg">
+
+    <!-- Overlay -->
+    <div class="overlay d-flex align-items-center justify-content-center">
+
+        <!-- Glass Card -->
+        <div class="card glass-card text-center shadow-lg border-0">
+
+            <!-- Logo / Icon -->
+            <div class="mb-3">
+                <span class="hospital-icon">🏥</span>
+            </div>
+
+            <h2 class="fw-bold mb-2 text-primary">
+                Welcome to Hospital Management
+            </h2>
+
+            <p class="text-muted mb-4">
+                Smart • Secure • Efficient Healthcare Management
+            </p>
+
+            <a asp-controller="Account" asp-action="Login"
+               class="btn btn-primary btn-lg w-100 mb-3">
+                🔐 Login to Account
+            </a>
+
+            <a asp-controller="Account" asp-action="Register"
+               class="btn btn-outline-primary btn-lg w-100">
+                📝 Create New Account
+            </a>
+
+            <hr class="my-4">
+
+            <p class="small text-muted mb-0">
+                © 2025 Hospital Management System
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+
+<style>
+    /* Background */
+    .hospital-bg {
+        height: 100vh;
+        background: url('/image/hospital1.jpg') no-repeat center center/cover;
+        margin: 0;
+    }
+
+    /* Dark Overlay */
+    .overlay {
+        height: 100%;
+        background: linear-gradient( rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.55) );
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+        width: 430px;
+        padding: 35px;
+        border-radius: 20px;
+        backdrop-filter: blur(14px);
+        background: rgba(255, 255, 255, 0.88);
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    /* Icon */
+    .hospital-icon {
+        font-size: 55px;
+    }
+
+    /* Buttons */
+    .btn-lg {
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 12px;
+    }
+
+    /* Animation */
+    @@keyframes fadeIn {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    /* Mobile Responsive */
+    @@media (max-width: 576px) {
+        .glass-card
+
+    {
+        width: 90%;
+    }
+
+    }
+</style>

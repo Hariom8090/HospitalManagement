@@ -1,0 +1,111 @@
+﻿@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Hospital Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- HEADER: Always visible -->
+    <header class="bg-primary text-white p-3">
+        <div class="container d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Hospital Management</h3>
+            <div>
+                <i class="fa-solid fa-user"></i> @User.Identity.Name
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN WRAPPER: flex-fill ensures footer sticks to bottom -->
+    <div class="d-flex flex-fill">
+
+        <!-- SIDEBAR: Only Dashboard -->
+        @if (controller == "Dashboard" && action == "Index")
+        {
+            <nav class="bg-dark text-white p-3" style="width:220px; min-height:100%;">
+                <h4 class="text-center mb-4">
+                    <i class="fa-solid fa-hospital"></i><br />Hospital
+                </h4>
+                <ul class="nav flex-column">
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white @(controller == "Dashboard" && action == "Index" ? "active" : "")" asp-controller="Dashboard" asp-action="Index">
+                            <i class="fa-solid fa-chart-line"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white @(controller == "Patient" && action == "Index" ? "active" : "")" asp-controller="Patient" asp-action="Index">
+                            <i class="fa-solid fa-user-injured"></i> Patients
+                        </a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white @(controller == "Doctor" && action == "Index" ? "active" : "")" asp-controller="Doctor" asp-action="Index">
+                            <i class="fa-solid fa-user-doctor"></i> Doctors
+                        </a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white @(controller == "Ward" && action == "Index" ? "active" : "")" asp-controller="Ward" asp-action="Index">
+                            <i class="fa-solid fa-bed"></i> Wards
+                        </a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white @(controller == "Appointment" && action == "Index" ? "active" : "")" asp-controller="Appointment" asp-action="Index">
+                            <i class="fa-solid fa-calendar-check"></i> Appointments
+                        </a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white @(controller == "Billing" && action == "Index" ? "active" : "")" asp-controller="Billing" asp-action="Index">
+                            <i class="fa-solid fa-file-invoice"></i> Billing
+                        </a>
+                    </li>
+                    <li class="nav-item md-2">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                           <a class="nav-link text-white" asp-controller="Account" asp-action="Logout" class="btn btn-outline-danger">Logout</a>
+                        }
+                    </li>
+                    <li class="nav-item md-2">
+                            <form asp-controller="Account"
+                                  asp-action="DeleteAccount"
+                                  method="post"
+                                  onsubmit="return confirm('Kya aap apna account delete karna chahte ho?');">
+
+                                <button type="submit" class="btn btn-danger">
+                                    Delete My Account
+                                </button>
+
+                            </form>
+                       
+                    </li>
+                </ul>
+            </nav>
+        }
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-fill p-4">
+            @RenderBody()
+        </main>
+
+    </div>
+
+    <!-- FOOTER: Always sticky at bottom -->
+    <footer class="bg-black text-white text-center py-3 mt-auto">
+        &copy; 2025 Hospital Management. All rights reserved.
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

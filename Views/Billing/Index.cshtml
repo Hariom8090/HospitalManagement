@@ -1,0 +1,53 @@
+﻿@model IEnumerable<HospitalManagement.Models.Billing>
+
+<h2 class="mb-4">Billing List</h2>
+
+<a asp-action="Create" class="btn btn-success mb-3">Generate New Bill</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Patient Name</th>
+            <th>Doctor Fee</th>
+            <th>Bed Charges</th>
+            <th>Medicine Charges</th>
+            <th>Test Charges</th>
+            <th>Total Amount</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="8" class="text-center">No billing records found.</td>
+            </tr>
+        }
+        else
+        {
+            int serial = 1;
+            foreach (var bill in Model)
+            {
+                <tr>
+                    <td>@serial</td>
+                    <td>@bill.Patient?.Name</td>
+                    <td>@bill.DoctorFee.ToString("0.00")</td>
+                    <td>@bill.BedCharges.ToString("0.00")</td>
+                    <td>@bill.MedicineCharges.ToString("0.00")</td>
+                    <td>@bill.TestCharges.ToString("0.00")</td>
+                    <td>@bill.TotalAmount.ToString("0.00")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@bill.Id" class="btn btn-info btn-sm">Details</a>
+                        <a asp-action="Edit" asp-route-id="@bill.Id" class="btn btn-primary btn-sm ms-1">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@bill.Id" class="btn btn-danger btn-sm ms-1">Delete</a>
+                    </td>
+                </tr>
+                serial++;
+            }
+        }
+    </tbody>
+</table>
+<a href="/Dashboard/Index" class="btn btn-outline-secondary mt-3 px-4">
+    ⬅ Back to Dashboard
+</a>

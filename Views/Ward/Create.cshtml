@@ -1,0 +1,46 @@
+﻿@model HospitalManagement.Models.Ward
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg rounded-4">
+                <div class="card-header bg-success text-white text-center rounded-top-4">
+                    <h3 class="mb-0">Add New Ward</h3>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+
+                        <div class="mb-3">
+                            <label asp-for="WardName" class="form-label"></label>
+                            <input asp-for="WardName" class="form-control" placeholder="Enter ward name" />
+                            <span asp-validation-for="WardName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="BedCount" class="form-label"></label>
+                            <input asp-for="BedCount" class="form-control" placeholder="Total beds" />
+                            <span asp-validation-for="BedCount" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AvailableBeds" class="form-label"></label>
+                            <input asp-for="AvailableBeds" class="form-control" placeholder="Available beds" />
+                            <span asp-validation-for="AvailableBeds" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="submit" class="btn btn-success px-4">Save</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4">Back</a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

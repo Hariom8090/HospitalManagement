@@ -1,0 +1,85 @@
+﻿@model HospitalManagement.Models.Billing
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fa fa-edit"></i> Edit Billing
+                    </h4>
+                </div>
+
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        <input type="hidden" asp-for="Id" />
+
+                        <!-- Patient -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Patient</label>
+                            <select asp-for="PatientId"
+                                    asp-items="ViewBag.Patients"
+                                    class="form-select">
+                                <option value="">-- Select Patient --</option>
+                            </select>
+                            <span asp-validation-for="PatientId" class="text-danger"></span>
+                        </div>
+
+                        <!-- Charges -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Doctor Fee</label>
+                                <input asp-for="DoctorFee" type="number" class="form-control" />
+                                <span asp-validation-for="DoctorFee" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Bed Charges</label>
+                                <input asp-for="BedCharges" type="number" class="form-control" />
+                                <span asp-validation-for="BedCharges" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Medicine Charges</label>
+                                <input asp-for="MedicineCharges" type="number" class="form-control" />
+                                <span asp-validation-for="MedicineCharges" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Test Charges</label>
+                                <input asp-for="TestCharges" type="number" class="form-control" />
+                                <span asp-validation-for="TestCharges" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Total -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Total Amount</label>
+                            <input asp-for="TotalAmount"
+                                   class="form-control bg-light"
+                                   readonly />
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="fa fa-save"></i> Update Bill
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary px-4">
+                                <i class="fa fa-arrow-left"></i> Back
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

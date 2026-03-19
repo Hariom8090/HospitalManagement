@@ -1,0 +1,54 @@
+﻿@model HospitalManagement.Models.Billing
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">
+                        <i class="fa fa-file-invoice"></i> Billing Details
+                    </h4>
+                </div>
+
+                <div class="card-body">
+                    <table class="table table-bordered table-striped mb-4">
+                        <tbody>
+                            <tr>
+                                <th style="width:40%">Patient</th>
+                                <td>@Model.Patient.Name</td>
+                            </tr>
+                            <tr>
+                                <th>Doctor Fee</th>
+                                <td>₹ @Model.DoctorFee</td>
+                            </tr>
+                            <tr>
+                                <th>Bed Charges</th>
+                                <td>₹ @Model.BedCharges</td>
+                            </tr>
+                            <tr>
+                                <th>Medicine Charges</th>
+                                <td>₹ @Model.MedicineCharges</td>
+                            </tr>
+                            <tr>
+                                <th>Test Charges</th>
+                                <td>₹ @Model.TestCharges</td>
+                            </tr>
+                            <tr class="table-success fw-bold">
+                                <th>Total Amount</th>
+                                <td>₹ @Model.TotalAmount</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="d-flex justify-content-end">
+                        <a asp-action="Index" class="btn btn-secondary px-4">
+                            <i class="fa fa-arrow-left"></i> Back
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

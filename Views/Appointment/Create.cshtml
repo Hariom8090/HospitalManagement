@@ -1,0 +1,62 @@
+﻿@model HospitalManagement.Models.Appointment
+
+<h2 class="mb-4 text-primary">Create Appointment</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg rounded-3">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Appointment Details</h5>
+            </div>
+
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+                    <!-- Patient -->
+                    <div class="mb-3">
+                        <label asp-for="PatientId" class="form-label fw-bold"></label>
+                        <select asp-for="PatientId" asp-items="ViewBag.Patients" class="form-select">
+                            <option value="">-- Select Patient --</option>
+                        </select>
+                        <span asp-validation-for="PatientId" class="text-danger"></span>
+                    </div>
+
+                    <!-- Doctor -->
+                    <div class="mb-3">
+                        <label asp-for="DoctorId" class="form-label fw-bold"></label>
+                        <select asp-for="DoctorId" asp-items="ViewBag.Doctors" class="form-select">
+                            <option value="">-- Select Doctor --</option>
+                        </select>
+                        <span asp-validation-for="DoctorId" class="text-danger"></span>
+                    </div>
+
+                    <!-- Date -->
+                    <div class="mb-3">
+                        <label asp-for="Date" class="form-label fw-bold"></label>
+                        <input asp-for="Date" type="date" class="form-control" />
+                        <span asp-validation-for="Date" class="text-danger"></span>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-between">
+                        <button type="submit" class="btn btn-success px-4">
+                            💾 Save
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary px-4">
+                            ⬅ Back
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

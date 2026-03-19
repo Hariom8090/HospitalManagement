@@ -1,0 +1,46 @@
+﻿@model HospitalManagement.Models.Appointment
+
+<h2 class="mb-4 text-info">Appointment Details</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg rounded-3">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Appointment Information</h5>
+            </div>
+
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th class="text-muted w-50">Patient</th>
+                        <td class="fw-semibold">@Model.Patient?.Name</td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Doctor</th>
+                        <td class="fw-semibold">@Model.Doctor?.Name</td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Date</th>
+                        <td class="fw-semibold">
+                            @Model.Date.ToString("dd MMM yyyy")
+                        </td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Status</th>
+                        <td>
+                            <span class="badge bg-success">
+                                @Model.Status
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="card-footer text-end">
+                <a asp-action="Index" class="btn btn-secondary px-4">
+                    ⬅ Back
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

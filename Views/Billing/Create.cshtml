@@ -1,0 +1,70 @@
+﻿@model HospitalManagement.Models.Billing
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">
+                        <i class="fa fa-file-invoice"></i> Create New Bill
+                    </h4>
+                </div>
+
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <!-- Patient -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Patient</label>
+                            <select asp-for="PatientId"
+                                    class="form-select"
+                                    asp-items="@(new SelectList(ViewBag.Patients, "Id", "Name"))">
+                                <option value="">-- Select Patient --</option>
+                            </select>
+                            <span asp-validation-for="PatientId" class="text-danger"></span>
+                        </div>
+
+                        <!-- Charges Row -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Doctor Fee</label>
+                                <input asp-for="DoctorFee" class="form-control" placeholder="Enter doctor fee" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Bed Charges</label>
+                                <input asp-for="BedCharges" class="form-control" placeholder="Enter bed charges" />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Medicine Charges</label>
+                                <input asp-for="MedicineCharges" class="form-control" placeholder="Enter medicine charges" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Test Charges</label>
+                                <input asp-for="TestCharges" class="form-control" placeholder="Enter test charges" />
+                            </div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-end gap-2 mt-3">
+                            <button type="submit" class="btn btn-success px-4">
+                                <i class="fa fa-save"></i> Save Bill
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary px-4">
+                                <i class="fa fa-arrow-left"></i> Back
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

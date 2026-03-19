@@ -1,0 +1,67 @@
+﻿@model HospitalManagement.Models.Patient
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg rounded-4">
+                <div class="card-header bg-info text-white text-center rounded-top-4">
+                    <h3 class="mb-0">Patient Details</h3>
+                </div>
+
+                <div class="card-body p-4">
+                    <table class="table table-bordered table-striped align-middle">
+                        <tbody>
+                            <tr>
+                                <th style="width:35%">Name</th>
+                                <td>@Model.Name</td>
+                            </tr>
+                            <tr>
+                                <th>Age</th>
+                                <td>@Model.Age</td>
+                            </tr>
+                            <tr>
+                                <th>Gender</th>
+                                <td>
+                                    <span class="badge bg-secondary">@Model.Gender</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Address</th>
+                                <td>@Model.Address</td>
+                            </tr>
+                            <tr>
+                                <th>Mobile</th>
+                                <td>@Model.Mobile</td>
+                            </tr>
+                            <tr>
+                                <th>Disease</th>
+                                <td>@Model.Disease</td>
+                            </tr>
+                            <tr>
+                                <th>Ward</th>
+                                <td>@Model.Ward?.WardName</td>
+                            </tr>
+                            <tr>
+                                <th>Admit Date</th>
+                                <td>@Model.AdmitDate.ToShortDateString()</td>
+                            </tr>
+                            <tr>
+                                <th>Discharge Date</th>
+                                <td>
+                                    @(Model.DischargeDate.HasValue
+                                                                        ? Model.DischargeDate.Value.ToShortDateString()
+                                                                        : "Not Discharged")
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning px-4">Edit</a>
+                        <a asp-action="Index" class="btn btn-outline-secondary px-4">Back</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
